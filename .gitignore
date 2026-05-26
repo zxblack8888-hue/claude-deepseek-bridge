@@ -1,0 +1,26 @@
+node_modules/
+logs/
+.DS_Store
+image.png
+
+# Private / sales materials
+BUYER-README-ZH.txt
+Claude_DeepSeek_Bridge_Optimized_Guide.pdf
+
+# Build artifacts
+release/listing-assets/
+release/marketing-screenshots/
+release/marketing-screenshots.zip
+release/listing-assets-src/
+release/Claude-DeepSeek-Bridge-Mac/
+
+# Screenshots
+screenshots/
+
+# Docs - Chinese sales/marketing materials
+docs/buyer-screenshots-checklist-zh.md
+docs/publish-pack-*-zh.md
+docs/seller-copy-zh.md
+docs/xiaohongshu-*-zh.md
+docs/brand-assets/
+docs/manual-assets/

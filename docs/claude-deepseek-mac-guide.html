@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Claude DeepSeek Bridge Mac 图文安装说明</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+      background: #0b1020;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      height: 297mm;
+      padding: 16mm;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(34,211,238,.1), transparent 30%),
+        radial-gradient(circle at 12% 92%, rgba(16,185,129,.12), transparent 28%),
+        linear-gradient(135deg, #0b1020 0%, #111827 48%, #062f2f 100%);
+    }
+    .cover {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 18mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      break-after: page;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 72% 24%, rgba(168,85,247,.12), transparent 28%),
+        radial-gradient(circle at 82% 14%, rgba(34,211,238,.14), transparent 30%),
+        radial-gradient(circle at 12% 92%, rgba(16,185,129,.16), transparent 28%),
+        linear-gradient(135deg, #0b1020 0%, #111827 48%, #062f2f 100%);
+    }
+    .cover-hero {
+      position: absolute;
+      top: 30mm;
+      right: 18mm;
+      width: 112mm;
+      height: 52mm;
+      background:
+        linear-gradient(90deg, rgba(251,146,60,.2), transparent 45%, rgba(59,130,246,.22)),
+        rgba(0,0,0,.2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 8mm;
+      padding: 6mm 8mm;
+      border-radius: 20px;
+      box-shadow: 0 0 52px rgba(59,130,246,.18);
+    }
+    .cover-hero-image {
+      position: absolute;
+      top: 24mm;
+      right: 8mm;
+      width: 126mm;
+      border-radius: 14px;
+      filter: drop-shadow(0 0 34px rgba(59,130,246,.22));
+    }
+    .cover-hero-wrap {
+      position: absolute;
+      top: 6mm;
+      right: -2mm;
+      width: 106mm;
+      height: auto;
+    }
+    .cover-hero-wrap .cover-hero-image {
+      position: static;
+      width: 100%;
+      display: block;
+    }
+    .hero-card {
+      height: 40mm;
+      border-radius: 14px;
+      display: grid;
+      grid-template-rows: 15mm 1fr 8mm;
+      align-items: center;
+      justify-items: center;
+      gap: 1mm;
+      border: 1px solid rgba(125,211,252,.26);
+      background: linear-gradient(180deg, rgba(30,41,59,.62), rgba(2,6,23,.82));
+      box-shadow: 0 0 28px rgba(59,130,246,.28), inset 0 0 18px rgba(255,255,255,.04);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card:first-child {
+      border-color: rgba(251,146,60,.42);
+      box-shadow: 0 0 28px rgba(251,146,60,.32), inset 0 0 18px rgba(255,255,255,.04);
+    }
+    .hero-card img {
+      width: 36mm;
+      max-height: 13mm;
+      padding: 2mm;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .hero-card strong {
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.1;
+    }
+    .hero-card span {
+      color: #cbd5e1;
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .eyebrow {
+      width: fit-content;
+      padding: 7px 12px;
+      border: 1px solid rgba(165,243,252,.42);
+      border-radius: 999px;
+      color: #a5f3fc;
+      background: rgba(255,255,255,.08);
+      font-size: 14px;
+      font-weight: 900;
+    }
+    h1 {
+      margin: 0;
+      font-size: 48px;
+      line-height: 1.04;
+      color: #f8fafc;
+    }
+    h2 {
+      margin: 4px 0 8px;
+      font-size: 24px;
+      color: #f8fafc;
+    }
+    p { margin: 0 0 14px; font-size: 14px; }
+    .lead {
+      font-size: 18px;
+      max-width: 680px;
+      color: #dbeafe;
+      font-weight: 700;
+    }
+    .version-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .logo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 22px 0 6px;
+    }
+    .logo-card {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .logo {
+      width: 96px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      overflow: hidden;
+    }
+    .logo img {
+      max-width: 84px;
+      max-height: 30px;
+      display: block;
+    }
+    .logo-card strong {
+      display: block;
+      color: #fff;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .logo-card span {
+      display: block;
+      color: #cbd5e1;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .cover-card, .notice {
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255,255,255,.1);
+      color: #e5e7eb;
+      font-size: 13px;
+    }
+    .intro-title {
+      margin: 0 0 8mm;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+    .intro-subtitle {
+      max-width: 160mm;
+      margin-bottom: 10mm;
+      color: #cbd5e1;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .principle-flow {
+      display: grid;
+      grid-template-columns: 1fr 18mm 1fr 18mm 1fr;
+      gap: 5mm;
+      align-items: center;
+      margin: 10mm 0;
+    }
+    .flow-box, .info-box {
+      border: 1px solid rgba(125,211,252,.2);
+      border-radius: 16px;
+      background: rgba(15,23,42,.72);
+      padding: 8mm;
+      color: #e5e7eb;
+    }
+    .flow-box strong, .info-box strong {
+      display: block;
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .flow-box span, .info-box span {
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .flow-arrow {
+      text-align: center;
+      color: #67e8f9;
+      font-size: 32px;
+      font-weight: 900;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+      margin-top: 7mm;
+    }
+    .clean-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(125,211,252,.2);
+      background: rgba(15,23,42,.72);
+      color: #e5e7eb;
+      font-size: 13px;
+    }
+    .clean-table th, .clean-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(125,211,252,.14);
+      text-align: left;
+    }
+    .clean-table th {
+      color: #a5f3fc;
+      background: rgba(14,116,144,.18);
+      font-size: 13px;
+    }
+    .callout {
+      margin-top: 7mm;
+      padding: 5mm;
+      border-radius: 14px;
+      border: 1px solid rgba(250,204,21,.46);
+      background: rgba(250,204,21,.1);
+      color: #fef3c7;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .cover-card strong { color: #fff; }
+    .notice {
+      margin-top: 16px;
+      border-color: rgba(250,204,21,.58);
+      background: rgba(250,204,21,.12);
+      color: #fffbeb;
+    }
+    .dark-notice {
+      color: #fed7aa;
+      border: 1px solid #fb923c;
+      background: #451a03;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .toc {
+      color: #f8fafc;
+    }
+    .toc h2 { margin-top: 0; }
+    .toc ol {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      padding-left: 0;
+      color: #e5e7eb;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .toc li { margin: 0 0 8px; break-inside: avoid; }
+    .page-kicker {
+      width: fit-content;
+      margin-bottom: 8mm;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(165,243,252,.42);
+      color: #a5f3fc;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .step-page {
+      padding: 12mm;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .compact-grid {
+      display: grid;
+      grid-template-rows: 132mm 132mm;
+      gap: 5mm;
+      height: 269mm;
+    }
+    .single-grid {
+      grid-template-rows: 1fr;
+    }
+    .compact-step {
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      color: #f8fafc;
+      box-shadow: none;
+      overflow: hidden;
+    }
+    .compact-step p {
+      margin-bottom: 5px;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .step-head span {
+      flex: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #a5f3fc;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .step-head strong {
+      color: #f8fafc;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+    .compact-step img {
+      display: block;
+      width: 100%;
+      height: 132mm;
+      object-fit: contain;
+      background: transparent;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    .compact-step img.large-step-image {
+      height: 269mm;
+    }
+    .field-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 14px;
+      font-size: 12px;
+      background: rgba(15,23,42,.68);
+      color: #e5e7eb;
+      border: 1px solid rgba(125,211,252,.22);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .field-table th, .field-table td {
+      border-bottom: 1px solid rgba(125,211,252,.16);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .field-table th {
+      background: rgba(14,116,144,.26);
+      color: #a5f3fc;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(255,255,255,.1);
+      color: #fef3c7;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="cover-hero-wrap">
+      <img class="cover-hero-image" src="brand-assets/cover-logo.png" alt="Claude DeepSeek">
+    </div>
+    <div class="eyebrow">Mac 图文安装说明</div>
+    <h1>Claude 桌面版<br>接 DeepSeek</h1>
+    <p class="lead">第一次使用请按这份图文说明操作：从安装 Node.js、双击安装器、填写 DeepSeek API Key，到 Claude Desktop 第三方推理每一个框怎么填。</p>
+    <div class="logo-row">
+      <div class="logo-card"><div class="logo"><img src="brand-assets/claude-ai-logo.svg" alt="Claude"></div><div><strong>Claude Desktop</strong><span>第三方推理入口</span></div></div>
+      <div class="logo-card"><div class="logo"><img src="brand-assets/deepseek-logo.svg" alt="DeepSeek"></div><div><strong>DeepSeek API</strong><span>需要自备可用 Key</span></div></div>
+    </div>
+    <div class="cover-grid">
+      <div class="cover-card"><strong>适用系统</strong><br>macOS / Mac</div>
+      <div class="cover-card"><strong>运行方式</strong><br>可自启动，也可手动运行</div>
+      <div class="cover-card"><strong>Claude 里填什么</strong><br>Gateway API key 填 dummy</div>
+    </div>
+    <div class="version-row">
+      <div class="cover-card"><strong>Guide Version</strong><br>v1.0</div>
+      <div class="cover-card"><strong>Claude Desktop</strong><br>第三方推理界面</div>
+      <div class="cover-card"><strong>DeepSeek API</strong><br>Anthropic 兼容入口</div>
+    </div>
+    <div class="notice"><strong>重要：</strong>本工具不是 Claude、Anthropic 或 DeepSeek 官方产品。你需要自行准备合法可用的 DeepSeek 开放平台 API Key，并自行承担 API 调用费用。</div>
+  </section>
+
+  <section class="page">
+    <h2 class="intro-title">先理解：这个工具到底在做什么</h2>
+    <p class="intro-subtitle">你不是在修改 Claude，也不是在安装官方插件。本工具只是在你的 Mac 本机启动一个 Gateway，把 Claude Desktop 的请求转发到 DeepSeek API。</p>
+    <div class="principle-flow">
+      <div class="flow-box"><strong>Claude Desktop</strong><span>仍然填写 Claude 能接受的模型名</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box"><strong>本机 Gateway</strong><span>运行在 127.0.0.1，只在本机做转发和模型名映射</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box"><strong>DeepSeek API</strong><span>收到 DeepSeek 能识别的模型名并返回结果</span></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-box"><strong>Claude 本身不知道 DeepSeek</strong><span>所以不能直接把 deepseek-v4-pro 这类模型名填进 Claude 模型列表。</span></div>
+      <div class="info-box"><strong>本机代理负责翻译</strong><span>Claude 看到 claude-sonnet-4-6，DeepSeek 收到 deepseek-v4-flash。</span></div>
+      <div class="info-box"><strong>dummy 是占位符</strong><span>Claude 这一格必须填内容，dummy 只是占位；真实 DeepSeek Key 在安装器里。</span></div>
+      <div class="info-box"><strong>出错先分层定位</strong><span>先看本机 Gateway 是否 ok，再看 DeepSeek Key，最后看 Claude 配置。</span></div>
+    </div>
+  </section>
+  <section class="page">
+    <h2 class="intro-title">费用和本地安全说明</h2>
+    <p class="intro-subtitle">这页请先看完：工具包只负责本机桥接和配置说明，不包含 Claude 账号、DeepSeek API Key、余额或免费额度。</p>
+    <table class="clean-table">
+      <tr><th>项目</th><th>是否收费</th><th>说明</th></tr>
+      <tr><td>Claude Desktop</td><td>你自己准备</td><td>本工具不包含 Claude 账号或订阅。</td></tr>
+      <tr><td>DeepSeek API</td><td>按 token 计费</td><td>API 调用费用由 DeepSeek 平台收取，和本工具包费用无关。</td></tr>
+      <tr><td>本工具包</td><td>一次性交付</td><td>包含本机桥接脚本、中文 PDF、卸载和排错说明。</td></tr>
+    </table>
+    <div class="info-grid">
+      <div class="info-box"><strong>Key 保存在哪里</strong><span>DeepSeek API Key 写入你的 Mac 本地配置，用于本机 Gateway 向 DeepSeek 发请求。</span></div>
+      <div class="info-box"><strong>Claude 里不要填真 Key</strong><span>Claude Desktop 的 Gateway API key 填 dummy，避免把真实 Key 填错位置。</span></div>
+      <div class="info-box"><strong>不是账号服务</strong><span>不提供 Claude 账号、DeepSeek API Key、余额或绕过平台风控的承诺。</span></div>
+      <div class="info-box"><strong>不想用可卸载</strong><span>双击 uninstall.command 可停止代理、删除自启动和本地配置。</span></div>
+    </div>
+    <div class="callout">费用提醒：DeepSeek API 是按 token 计费。使用前请到 DeepSeek 开放平台确认余额、价格和用量。</div>
+  </section>
+
+  <section class="page toc">
+    <h2>目录</h2>
+    <ol>
+      <li>第 1 步：确认这是 Mac 工具包</li>
+<li>第 2 步：安装 Node.js LTS</li>
+<li>第 3 步：双击安装器</li>
+<li>第 4 步：在安装器里填写 DeepSeek API Key</li>
+<li>第 5 步：选择运行方式</li>
+<li>第 6 步：看到运行提示</li>
+<li>第 7 步：打开 Claude 开发者模式</li>
+<li>第 8 步：进入第三方推理配置</li>
+<li>第 9 步：选择 Gateway</li>
+<li>第 10 步：填写 Gateway Credentials</li>
+<li>第 11 步：填写模型列表</li>
+<li>第 12 步：Apply locally 后重启 Claude</li>
+<li>第 13 步：检查代理是否运行</li>
+<li>第 14 步：第一次测试</li>
+<li>第 15 步：按错误提示排查</li>
+<li>第 16 步：不想用了怎么卸载</li>
+    </ol>
+    <h2>Claude 字段总表</h2>
+    <table class="field-table">
+      <tr><th>字段</th><th>填写内容</th><th>说明</th></tr>
+      <tr><td>Inference provider</td><td><code>Gateway</code></td><td>第三方推理提供方选择 Gateway。</td></tr>
+      <tr><td>Credential kind</td><td><code>Static API key</code></td><td>静态 API key 模式。</td></tr>
+      <tr><td>Gateway base URL</td><td><code>http://127.0.0.1:8787/anthropic</code></td><td>Claude 访问本机代理的地址。</td></tr>
+      <tr><td>Gateway API key</td><td><code>dummy</code></td><td>这里不要填真实 DeepSeek API Key。</td></tr>
+      <tr><td>Gateway auth scheme</td><td><code>bearer</code></td><td>选择 bearer。</td></tr>
+      <tr><td>Model list</td><td><code>claude-sonnet-4-6</code><br><code>claude-opus-4-6</code></td><td>第一项是默认模型；代理会映射到 DeepSeek。</td></tr>
+    </table>
+  </section>
+
+  
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-01.svg" alt="第 1 步：确认这是 Mac 工具包">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-02.svg" alt="第 2 步：安装 Node.js LTS">
+          </article>
+        </div>
+      </section>
+
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-03.svg" alt="第 3 步：双击安装器">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-04.svg" alt="第 4 步：在安装器里填写 DeepSeek API Key">
+          </article>
+        </div>
+      </section>
+
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-05.svg" alt="第 5 步：选择运行方式">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-06.svg" alt="第 6 步：看到运行提示">
+          </article>
+        </div>
+      </section>
+
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-07.svg" alt="第 7 步：打开 Claude 开发者模式">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-08.svg" alt="第 8 步：进入第三方推理配置">
+          </article>
+        </div>
+      </section>
+
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-09.svg" alt="第 9 步：选择 Gateway">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-10.svg" alt="第 10 步：填写 Gateway Credentials">
+          </article>
+        </div>
+      </section>
+
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-11.svg" alt="第 11 步：填写模型列表">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-12.svg" alt="第 12 步：Apply locally 后重启 Claude">
+          </article>
+        </div>
+      </section>
+
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-13.svg" alt="第 13 步：检查代理是否运行">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-14.svg" alt="第 14 步：第一次测试">
+          </article>
+        </div>
+      </section>
+
+      <section class="page step-page">
+        <div class="compact-grid ">
+          <article class="compact-step">
+            <img class="" src="manual-assets/step-15.svg" alt="第 15 步：按错误提示排查">
+          </article>
+<article class="compact-step">
+            <img class="" src="manual-assets/step-16.svg" alt="第 16 步：不想用了怎么卸载">
+          </article>
+        </div>
+      </section>
+</body>
+</html>
